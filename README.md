@@ -1,57 +1,38 @@
 # SentinelGRC
 
-Portfolio **GRC-style risk register** built with React, Firebase Auth, and Firestore security rules.
+Portfolio **GRC-style risk register** built with React, Vite, and Tailwind.
 
-The app demonstrates multi-tenant isolation ideas (tenant claims + rules), a simple Impact × Likelihood risk score, framework tags (NIST CSF / ISO 27001 style labels), and append-oriented audit log writes. It is a **learning MVP**, not a production GRC product.
-
-## What works today
-
-| Area | Status |
-| --- | --- |
-| Auth | Firebase Auth + `AuthContext` |
-| Risk UI | Create/list risks, basic matrix component |
-| Scoring | Client-side 5×5 Impact × Likelihood helper |
-| Framework tags | Catalog labels in `frameworkCatalog.js` |
-| Audit writes | `auditService` appends log documents |
-| Firestore rules | Tenant-oriented rules + unit test file |
-| CI | GitHub Actions workflow for security-oriented checks |
-
-## Not claimed
-
-- Full enterprise GRC suite or certified compliance automation
-- Formal “Zero Trust product” architecture review
-- Complete SOC 2 / ISO control library with evidence collection
-- Production multi-tenant SaaS hardening beyond lab rules and tests
-
-## Stack
-
-| Layer | Technology |
-| --- | --- |
-| Frontend | React, Vite |
-| Auth / data | Firebase Auth, Firestore |
-| Rules tests | Firebase emulator unit tests (`src/tests/`) |
-| CI | GitHub Actions (`.github/workflows/security-ci.yml`) |
+Interactive demo for Impact × Likelihood scoring, severity filters, a teaching 5×5 matrix, and example access-rule snippets. **Learning MVP only** — not a production GRC product.
 
 ## Run locally
 
 ```bash
 npm ci
-# Configure Firebase via .env.example → .env (do not commit secrets)
 npm run dev
 ```
 
-Security rules tests (when emulators are available):
+## What works in the UI
 
-```bash
-npx firebase emulators:exec --only firestore "npm test"
-```
+| Area | Status |
+| --- | --- |
+| About | Scope, how to use, limits (default landing view) |
+| Risk register | List, filter by severity, detail pane, status updates |
+| Add risk | Client-side form; score = Impact × Likelihood (1–5) |
+| 5×5 matrix | Heat-style grid from current register entries |
+| Example controls | Sample rule snippets (illustrative) |
 
-## Limitations
+## Not claimed
 
-- Single-developer portfolio scope; UI and services are intentionally compact.
-- Risk scoring is a teaching matrix, not an actuarial model.
-- Framework mappings are illustrative tags, not audited control evidence.
-- Treat Firestore rules and CI as practice for AppSec/GRC engineering patterns.
+- Enterprise GRC suite or certified compliance automation
+- Formal production multi-tenant SaaS hardening
+- Complete SOC 2 / ISO control library with evidence collection
+- Actuarial risk modeling
+
+Optional Firebase Auth/Firestore paths and rule tests may still exist in the tree for learning experiments. The interactive UI runs on local synthetic state and does not require a live backend to explore.
+
+## Related
+
+The same register experience is embedded on the GRC tab of [soc-seceng-portfolio](https://soc-seceng-portfolio.vercel.app/#/sentinel-grc).
 
 ## Author
 
